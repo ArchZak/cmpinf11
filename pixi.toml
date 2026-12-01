@@ -1,0 +1,12 @@
+[workspace]
+authors = ["ArchZak <izear21@gmail.com>"]
+channels = ["conda-forge"]
+name = "cmpinf11"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+pandas = ">=3.1.2,<4"
+matplotlib = ">=3.11.2,<4"
