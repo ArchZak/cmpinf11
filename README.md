@@ -2,6 +2,11 @@
 
 This repository contains our CMPINF 0011 final project, which uses public WPRDC and Allegheny County data to score all 90 Pittsburgh neighborhoods on crime, 311 complaints, and rent, and combines the scores to name the "best" neighborhood.
 
+## Rent data sources
+
+- [Allegheny County Median Household Gross Rent](https://pittsburgh.thehcn.net/indicators/index/view?indicatorId=6361&localeTypeId=3) reports median monthly gross rent by ZIP code from the 2020–2024 American Community Survey and other years as well, but we only used 2020-2024 as it was the most recent. The original download is found in [`indicator_data_download_20261130.csv`](indicator_data_download_20261130.csv).
+- [City of Pittsburgh PLI Permits](https://data.wprdc.org/dataset/pli-permits/resource/f4d1177a-f597-4c32-8cbf-7885f56253f6) gives the neighborhood and its zipcodes so we can make zipcodes in the rent csv to neighborhoods. The original download is found in [`pittsburgh_permit_locations.csv`](pittsburgh_permit_locations.csv).
+
 ## Team
 
 - **Team name:** The CheeseBurghers
@@ -38,7 +43,7 @@ Open **`final.ipynb`**. It is the combined report with the Introduction, The Met
 | `311_small.csv` | Trimmed 311 data (neighborhood, complaint type, date) |
 | `crime_small.csv` | Trimmed police incident data (report number, date, neighborhood, crime type) |
 | `indicator_data_download_20261130.csv` | Rent data downloaded from the Allegheny County Community Indicators site |
-| `neighborhood_zip_lookup.csv` | Lookup table that maps ZIP codes to neighborhoods |
+| `pittsburgh_permit_locations.csv` | Permit records used to build the neighborhood-to-ZIP mapping |
 | `311_scores.csv` | 0-1 score per neighborhood for 311 complaints |
 | `crime_scores.csv` | 0-1 score per neighborhood for crime, with incident counts |
 | `rent_scores.csv` | 0-1 score per neighborhood for rent, with ZIP code and median rent |
