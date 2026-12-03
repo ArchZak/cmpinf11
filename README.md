@@ -1,38 +1,54 @@
-# Technical Design Doc
+# The CheeseBurghers: Best Neighborhood in Pittsburgh
 
-**Authors: ArchZak, Mohammad Mustafa Arghand, Justin le**\
-**Project: CMPINF0011 Final Project**\
-**Team Name: The CheeseBurghers**\
+This repository contains our CMPINF 0011 final project, which uses public WPRDC and Allegheny County data to score all 90 Pittsburgh neighborhoods on crime, 311 complaints, and rent, and combines the scores to name the "best" neighborhood.
 
-We will be working as a team to identify what the best neighborhood in Pittsburgh is by using data-driven methods to back our arguments. Our analysis and other arguments will be carried out in this notebook. 
+## Team
 
-# Problem
+- **Team name:** The CheeseBurghers
+- **Canvas group number:** Final Project Group 13
 
-We need to identify the best neighborhood in Pittsburgh, and need to back up our argument with data. However, what makes a neighborhood "good" or "bad" is subjective, so we we need to establish a set of rules to compare neighborhoods. We will accomplish this using publicly available and reproducible datasets. 
+| Member | Email | Individual notebook | Sub-metric |
+|---|---|---|---|
+| Mohammad Mustafa Arghand | moa419@pitt.edu | `mustafa_311_analysis2.ipynb` | 311 complaints (infrastructure) |
+| Aarash (GitHub: ArchZak) | aaz48@pitt.edu | `aarash_rent_analysis.ipynb` | Rent |
+| Justin Le | jul282@pitt.edu | `justin_crime_analysis.ipynb` | Crime |
 
-## Goals
+## Our idea of "best"
 
-- Identify a set of metrics(such as crime-rate, rent costs, nearby establishments, etc) that we believe contribute to the quality of a neighborhood
-- Find relevant datasets that are easy to understand and universal
-- Use techniques and analysis that are transparent and easily reproducible for other people
+We defined a good neighborhood as a quiet, affordable, well-maintained one. Each member scored all 90 neighborhoods from 0 (worst) to 1 (best) on one sub-metric, and in `final.ipynb` we average the three scores with equal weights to rank the neighborhoods. We also re-ran the ranking with different weights to see whether the winner changes.
 
-## Non-Goals
+## Where to start
 
-- We will keep the set of metrics small in scope and explain that this is subjective to our opinion, not something that factors everything
-- We will base our opinion of a neighborhood based on the analytics we gather and nothing else
+Open **`final.ipynb`**. It is the combined report with the Introduction, The Metric, The Best Neighborhood, and a conclusion from each team member. The individual notebooks show each member's work.
 
-# Proposed Solution
+## Datasets
 
-We will use three publicly available datasets to evaluate Pittsburgh neighborhoods based on crime, affordability, and neighborhood infrastructure. This also ensures that we have repdroducible queries and calculations. 
+1. **Pittsburgh 311 Data** (WPRDC, City of Pittsburgh): requests such as potholes and maintenance, with the neighborhood where each was reported. We kept requests from March 1, 2025 to March 10, 2026. https://data.wprdc.org/dataset/pittsburgh-311-data
+2. **Monthly Criminal Activity** (WPRDC, City of Pittsburgh Bureau of Police): police incident reports by neighborhood. We counted unique report numbers from March 1, 2025 to March 10, 2026. https://data.wprdc.org/dataset/monthly-criminal-activity-dashboard
+3. **Median Household Gross Rent** (Allegheny County Community Indicators, American Community Survey 2020-2024): median monthly rent by ZIP code. We mapped ZIP codes to neighborhoods, so neighborhoods that share a ZIP code share a rent score. https://pittsburgh.thehcn.net/indicators/index/view?indicatorId=6361&localeTypeId=3
 
-## High-level Approach
+## Files
 
-1) Infrastructure will be used to query for number of complaints and most common issues if at all
-2) Median rent and then we will consider information about high and low costs using a ranking or ordering
-3) Crime rates per 1000 people, so what crimes and how often they get reported and then can also establish rankings
+| File | What it is |
+|---|---|
+| `final.ipynb` | Combined report and presentation notebook |
+| `mustafa_311_analysis2.ipynb` | Mustafa's 311 analysis |
+| `justin_crime_analysis.ipynb` | Justin's crime analysis |
+| `aarash_rent_analysis.ipynb` | Aarash's rent analysis |
+| `311_small.csv` | Trimmed 311 data (neighborhood, complaint type, date) |
+| `crime_small.csv` | Trimmed police incident data (report number, date, neighborhood, crime type) |
+| `indicator_data_download_20261130.csv` | Rent data downloaded from the Allegheny County Community Indicators site |
+| `neighborhood_zip_lookup.csv` | Lookup table that maps ZIP codes to neighborhoods |
+| `311_scores.csv` | 0-1 score per neighborhood for 311 complaints |
+| `crime_scores.csv` | 0-1 score per neighborhood for crime, with incident counts |
+| `rent_scores.csv` | 0-1 score per neighborhood for rent, with ZIP code and median rent |
 
-### Datasets
+## Known limitations
 
-1) https://data.wprdc.org/dataset/pittsburgh-311-data -> potholes, maintenance
-2) https://www.alleghenycounty.us/Services/Health-Department/Community-Indicators-and-Health-Data?hcn=%2Findicators%2Findex%2Fview%3FindicatorId%3D6361%26localeTypeId%3D3%26periodId%3D11479%26 -> monthly rent stats
-3) https://data.wprdc.org/dataset/monthly-criminal-activity-dashboard -> criminal stats per 1000
+- Scores use raw counts, not rates per resident, so small neighborhoods tend to look better.
+- Busy areas such as Downtown and the South Side get reports from visitors as well as residents.
+- Rent is measured by ZIP code, not neighborhood, so many neighborhoods tie on the rent score.
+
+## How to run
+
+Clone the repository, keep all the CSV files in the same folder as the notebooks, and run each notebook from top to bottom in Jupyter (Kernel > Restart Kernel and Run All Cells). Run the three individual notebooks first if you want to regenerate the score files, then run `final.ipynb`.
